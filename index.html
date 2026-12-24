@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POSE BATTLE 手印對決</title>
+<meta name="description" content="用手勢施放技能的對戰遊戲。打開鏡頭，比出手印就能出招。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23140d26' stroke='%23ff7a4a' stroke-width='6'/><text x='50' y='69' font-size='54' text-anchor='middle' fill='%23ffd98a'>印</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@900&display=swap">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<main id="frame" data-screen="menu">
+  <canvas id="stage" aria-label="對戰畫面"></canvas>
+  <video id="camera" playsinline muted></video>
+
+  <section id="hud">
+    <div class="player" data-side="0">
+      <div class="who"><b class="name"></b><span class="wins"></span></div>
+      <div class="bar hp"><i class="ghost"></i><i class="fill"></i><em></em></div>
+      <div class="bar energy"><i class="fill"></i></div>
+      <div class="bar rage"><i class="fill"></i><strong>奧義可用</strong></div>
+    </div>
+    <div class="clock"><b id="time"></b><span id="round"></span></div>
+    <div class="player" data-side="1">
+      <div class="who"><b class="name"></b><span class="wins"></span></div>
+      <div class="bar hp"><i class="ghost"></i><i class="fill"></i><em></em></div>
+      <div class="bar energy"><i class="fill"></i></div>
+      <div class="bar rage"><i class="fill"></i><strong>奧義可用</strong></div>
+    </div>
+    <div id="skills"></div>
+    <button id="pause" type="button">暫停</button>
+  </section>
+
+  <section id="menu" class="panel">
+    <h1><span>手印對決</span><small>POSE BATTLE</small></h1>
+    <p class="lead">打開鏡頭，比出手印，招式就從你的手中射出去。</p>
+    <div class="modes">
+      <button type="button" data-mode="cpu" class="primary">對戰電腦</button>
+      <button type="button" data-mode="versus">雙人對戰</button>
+      <button type="button" data-mode="practice">練習場</button>
+    </div>
+    <div class="options">
+      <fieldset id="level"><legend>電腦強度</legend>
+        <label><input type="radio" name="level" value="easy"><span>簡單</span></label>
+        <label><input type="radio" name="level" value="normal" checked><span>普通</span></label>
+        <label><input type="radio" name="level" value="hard"><span>困難</span></label>
+      </fieldset>
+      <fieldset><legend>操作方式</legend>
+        <label><input type="radio" name="input" value="camera" checked><span>鏡頭</span></label>
+        <label><input type="radio" name="input" value="keys"><span>鍵盤</span></label>
+      </fieldset>
+      <label class="check"><input type="checkbox" id="sound" checked>音效</label>
+      <label class="check"><input type="checkbox" id="soft">柔和特效（減少閃光與震動）</label>
+    </div>
+    <div id="guide"></div>
+    <p id="status" role="status">正在載入 Python…</p>
+  </section>
+
+  <section id="ready" class="panel" hidden>
+    <h2>比出手掌就開始</h2>
+    <p id="readyHint"></p>
+    <div class="checks"><span data-side="0"></span><span data-side="1"></span></div>
+    <button type="button" data-action="menu">回主選單</button>
+  </section>
+
+  <section id="paused" class="panel" hidden>
+    <h2>暫停</h2>
+    <div class="modes">
+      <button type="button" data-action="resume" class="primary">繼續</button>
+      <button type="button" data-action="menu">回主選單</button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <h2></h2>
+    <p></p>
+    <div class="modes">
+      <button type="button" data-action="again" class="primary">再戰一場</button>
+      <button type="button" data-action="menu">回主選單</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="web/main.js"></script>
+</body>
+</html>
